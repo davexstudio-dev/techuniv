@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
-    "test:integration": "vitest run --project integration"
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test",
+    "check:contrast": "node --experimental-strip-types scripts/check-contrast.ts --tokens src/app/globals.css"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -34,6 +36,8 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@shadcn/lint": "^0.2.5",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
