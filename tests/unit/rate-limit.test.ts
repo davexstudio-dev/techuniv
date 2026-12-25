@@ -30,3 +30,12 @@ describe("limiteur en mémoire", () => {
     expect((await limiter.limit("a")).success).toBe(true)
   })
 })
+
+describe("variables Upstash", () => {
+  it("accepte les noms Upstash et les noms KV_* de Vercel", async () => {
+    const { upstashEnv } = await import("@/server/rate-limit")
+    expect(upstashEnv({ UPSTASH_REDIS_REST_URL: "u", UPSTASH_REDIS_REST_TOKEN: "t" })).toEqual({ url: "u", token: "t" })
+    expect(upstashEnv({ KV_REST_API_URL: "u2", KV_REST_API_TOKEN: "t2" })).toEqual({ url: "u2", token: "t2" })
+    expect(upstashEnv({ KV_REST_API_URL: "u2" })).toBeNull()
+  })
+})

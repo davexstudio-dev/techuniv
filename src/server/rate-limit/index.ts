@@ -29,10 +29,17 @@ export function createMemoryRateLimiter({ max, windowSeconds }: Options, now: ()
   }
 }
 
+/** Variables Upstash : noms Upstash natifs, ou noms KV_* injectés par l'intégration Vercel. */
+export function upstashEnv(env: Record<string, string | undefined> = process.env) {
+  const url = env.UPSTASH_REDIS_REST_URL ?? env.KV_REST_API_URL
+  const token = env.UPSTASH_REDIS_REST_TOKEN ?? env.KV_REST_API_TOKEN
+  return url && token ? { url, token } : null
+}
+
 /** Limiteur Upstash Redis : compteurs partagés entre les instances Vercel. */
 export function createUpstashRateLimiter({ max, windowSeconds }: Options): RateLimiter {
   const limiter = new Ratelimit({
-    redis: Redis.fromEnv(),
+    redis: new Redis(upstashEnv()!),
     limiter: Ratelimit.slidingWindow(max, `${windowSeconds} s`),
     prefix: "techuniv:rl",
   })
@@ -47,9 +54,9 @@ export function createUpstashRateLimiter({ max, windowSeconds }: Options): RateL
   }
 }
 
-/** Upstash si les variables d'environnement sont présentes, sinon limiteur en mémoire. */
+/** Upstash si ses variables d'environnement sont présentes (UPSTASH_* ou KV_*), sinon limiteur en mémoire. */
 export function createRateLimiter(options: Options): RateLimiter {
-  if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+  if (upstashEnv()) {
     return createUpstashRateLimiter(options)
   }
   return createMemoryRateLimiter(options)
