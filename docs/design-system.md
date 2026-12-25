@@ -19,3 +19,11 @@ Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire �
 - Couleurs et rayons via les jetons sémantiques (`bg-primary`, `text-muted-foreground`), jamais de valeurs en dur.
 - Les composants shadcn sont installés avec `npx shadcn@latest add <nom>` et atterrissent dans `atoms`. On ne modifie un atome que pour une raison de design commune à tout le site.
 - Registres : `@efferd` pour les blocs (à déplacer dans `organisms` après installation, imports corrigés) et `@coss` seulement pour ce que shadcn ne fournit pas.
+
+## État actuel
+
+- **Page de démonstration** : `/design-system` (publique, non indexée) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
+- **Molécules** : `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
+- **Organisme** : `design-system-content`. **Gabarit** : `design-system-template`.
+- **État** : TanStack Query pour les appels API (`src/components/providers.tsx`), Zustand pour l'état local (`src/stores`), Context pour les composants composés.
+- **Mouvement** : Motion avec `reducedMotion="user"` ; skills transitions.dev installées pour les transitions CSS.
