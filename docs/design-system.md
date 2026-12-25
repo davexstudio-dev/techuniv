@@ -1,0 +1,29 @@
+# Design system TECHUNIV
+
+Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire émeraude, Hugeicons, Geist) et organisé en design atomique.
+
+## Niveaux
+
+| Niveau | Dossier | Rôle | Exemples |
+| --- | --- | --- | --- |
+| Atomes | `src/components/atoms` | Éléments de base, sans logique métier. Installés par la CLI shadcn (alias `ui`). | Button, Badge, Input, Textarea, Label, Checkbox, Select, Separator, Avatar, Skeleton |
+| Molécules | `src/components/molecules` | Assemblage de quelques atomes pour une fonction simple. | Champ de formulaire (Label + Input + erreur), carte de réalisation, ligne de commentaire, élément de navigation |
+| Organismes | `src/components/organisms` | Sections autonomes qui assemblent des molécules. Les blocs `@efferd` s'y rangent. | En-tête, pied de page, section d'accueil, formulaire de besoins, formulaire de formation, liste de commentaires |
+| Gabarits | `src/components/templates` | Mise en page d'une page, sans contenu réel. | Gabarit public (en-tête + contenu + pied de page), gabarit admin (barre latérale + contenu) |
+| Pages | `src/app` | Gabarit rempli avec les vraies données. | `/`, `/blog`, `/realisations`, `/admin` |
+
+## Règles
+
+- Un atome n'importe jamais une molécule, une molécule n'importe jamais un organisme : les imports vont toujours vers le bas.
+- Pas de requête de données ni de logique métier dans les atomes et les molécules.
+- Couleurs et rayons via les jetons sémantiques (`bg-primary`, `text-muted-foreground`), jamais de valeurs en dur.
+- Les composants shadcn sont installés avec `npx shadcn@latest add <nom>` et atterrissent dans `atoms`. On ne modifie un atome que pour une raison de design commune à tout le site.
+- Registres : `@efferd` pour les blocs (à déplacer dans `organisms` après installation, imports corrigés) et `@coss` seulement pour ce que shadcn ne fournit pas.
+
+## État actuel
+
+- **Page de démonstration** : `/design-system` (publique, non indexée) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
+- **Molécules** : `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
+- **Organisme** : `design-system-content`. **Gabarit** : `design-system-template`.
+- **État** : TanStack Query pour les appels API (`src/components/providers.tsx`), Zustand pour l'état local (`src/stores`), Context pour les composants composés.
+- **Mouvement** : Motion avec `reducedMotion="user"` ; skills transitions.dev installées pour les transitions CSS.

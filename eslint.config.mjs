@@ -13,6 +13,15 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Code importé tel quel depuis le registre @react-bits : on ne le modifie pas,
+  // on désactive seulement les deux règles React strictes qu'il enfreint.
+  {
+    files: ["src/components/molecules/BlurText.tsx"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;
