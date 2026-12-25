@@ -24,6 +24,9 @@ Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire �
 
 - **Page de démonstration** : `/design-system` (publique, non indexée) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
 - **Molécules** : `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
-- **Organisme** : `design-system-content`. **Gabarit** : `design-system-template`.
+- **Organismes** : `design-system-content`, `admin-sidebar`, `admin-header`. **Gabarits** : `design-system-template`, `admin-template`.
+- **Administration** : bloc `@efferd/app-shell-3` installé depuis le registre, puis rangé par niveaux (atomes `sidebar`, `sheet`, `tooltip`, `dropdown-menu`, `breadcrumb`, `collapsible`, `kbd`, `card`), traduit et nettoyé du contenu de démonstration (logo, utilisateur et liens d'Efferd retirés). La navigation vit dans `src/config/admin-nav.tsx`.
+- **Pages publiques** : l'accueil et l'administration n'utilisent que les atomes et les jetons sémantiques. Le test `tests/unit/design-tokens.test.ts` échoue si une couleur en dur (palette Tailwind ou hexadécimal) apparaît dans `src/app` ou dans les molécules, organismes et gabarits.
+- **Registre `@efferd`** : l'URL doit contenir `{style}` (`https://efferd.com/r/{style}/{name}.json`), sinon l'installation est refusée.
 - **État** : TanStack Query pour les appels API (`src/components/providers.tsx`), Zustand pour l'état local (`src/stores`), Context pour les composants composés.
 - **Mouvement** : Motion avec `reducedMotion="user"` ; skills transitions.dev installées pour les transitions CSS.
