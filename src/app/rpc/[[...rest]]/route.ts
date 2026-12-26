@@ -1,11 +1,13 @@
 import { onError } from "@orpc/server"
 import { RPCHandler } from "@orpc/server/fetch"
+import { ResponseHeadersPlugin } from "@orpc/server/plugins"
 
-import { clientKeyFrom } from "@/server/context"
-import { createRateLimiter } from "@/server/rate-limit"
+import { createServerContext } from "@/server/context"
+import { createRateLimiters } from "@/server/rate-limit"
 import { router } from "@/server/router"
 
 const handler = new RPCHandler(router, {
+  plugins: [new ResponseHeadersPlugin()],
   interceptors: [
     onError((error) => {
       console.error("[rpc]", error)
@@ -13,12 +15,12 @@ const handler = new RPCHandler(router, {
   ],
 })
 
-const rateLimiter = createRateLimiter({ max: 30, windowSeconds: 60 })
+const rateLimiters = createRateLimiters()
 
 async function handle(request: Request) {
   const { response } = await handler.handle(request, {
     prefix: "/rpc",
-    context: { clientKey: clientKeyFrom(request.headers), rateLimiter },
+    context: createServerContext(request.headers, { rateLimiters }),
   })
   return response ?? new Response("Not found", { status: 404 })
 }

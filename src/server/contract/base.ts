@@ -4,14 +4,12 @@ import { z } from "zod"
 /**
  * Contrat de base : les erreurs communes à toutes les opérations.
  * Chaque contrat de fonctionnalité part de `base` et ajoute ses propres schémas.
+ * Les échecs de schéma zod renvoient nativement BAD_REQUEST (400) avec les champs fautifs.
  */
 export const baseErrors = {
-  INPUT_INVALID: {
-    status: 422,
-    message: "Les données envoyées sont invalides.",
-    data: z.object({
-      issues: z.array(z.object({ path: z.string(), message: z.string() })),
-    }),
+  NOT_FOUND: {
+    status: 404,
+    message: "Ressource introuvable.",
   },
   RATE_LIMITED: {
     status: 429,
