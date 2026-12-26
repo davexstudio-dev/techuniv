@@ -18,8 +18,18 @@ import {
 export function AdminUserMenu() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Avatar className="size-8" aria-label="Menu administrateur" />}>
-        <AvatarFallback>A</AvatarFallback>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type="button"
+            aria-label="Menu administrateur"
+            className="flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-ring md:size-8"
+          />
+        }
+      >
+        <Avatar className="size-8">
+          <AvatarFallback>A</AvatarFallback>
+        </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuGroup>

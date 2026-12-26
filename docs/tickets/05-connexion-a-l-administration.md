@@ -16,13 +16,13 @@ L'administrateur se connecte avec un mot de passe, accède à l'administration, 
 
 - [ ] Les opérations de connexion et de déconnexion existent dans le contrat ; la connexion compare le mot de passe en temps constant et pose un cookie de session signé (httpOnly, secure, sameSite, 8 heures) ; la déconnexion renvoie un cookie supprimé.
 - [ ] Un middleware d'administration refuse en UNAUTHORIZED toute opération sans cookie valide, avec cookie expiré ou falsifié.
-- [ ] Sans mot de passe ou secret de session configuré, ou avec la valeur d'exemple, toute connexion est refusée ; une mauvaise tentative est refusée sans révéler ce qui est faux et est limitée par la politique de connexion.
+- [ ] Sans mot de passe ou secret de session configuré, toute connexion est refusée ; aucune valeur d'exemple n'est intégrée au projet. Une mauvaise tentative est refusée sans révéler ce qui est faux et est limitée par la politique de connexion.
 - [ ] Les pages d'administration redirigent vers une page de connexion en l'absence de session ; la page de connexion est faite d'atomes et de molécules du design system, accessible (étiquettes, erreurs annoncées).
 - [ ] L'en-tête de l'administration permet de se déconnecter.
 - [ ] Le README documente la limite assumée : un cookie volé reste valable jusqu'à son expiration.
 - [ ] Responsivité (spec #3) : la page de connexion et le gabarit d'administration fonctionnent de 360 à 1280 px sans défilement horizontal ; le menu latéral devient un tiroir ouvert par le bouton de l'en-tête sur mobile ; cibles tactiles d'au moins 44 px ; captures à 390 px et 768 px jointes à la PR.
 - [ ] La comparaison du mot de passe porte sur des empreintes SHA-256 (longueurs égales) en temps constant ; test mauvaise longueur.
-- [ ] Un module unique de session (émettre, vérifier, supprimer ; horloge injectée) est partagé par le middleware oRPC et la redirection des pages ; la redirection est faite côté serveur (cookie `httpOnly` illisible côté client), avec Web Crypto si elle tourne en runtime edge.
+- [ ] Un module unique de session (émettre, vérifier, supprimer ; horloge injectée) est partagé par le middleware oRPC et la redirection des pages ; la redirection est faite côté serveur (cookie `httpOnly` illisible côté client). Le proxy Next.js 16 utilise le runtime Node.js.
 - [ ] L'attribut `secure` est actif en production seulement (pas en HTTP sur localhost) ; `sameSite` vaut `strict` ; testé.
 
 ## Seams
@@ -33,7 +33,7 @@ Le routeur oRPC appelé en processus avec un contexte en mémoire (seam unique d
 
 `next.config.ts` active `cacheComponents: true` : lire `cookies()`, `headers()` ou une donnée dynamique hors `<Suspense>` ou `"use cache"` fait échouer `next build`. Et Next.js 16 remplace `middleware.ts` par `proxy.ts`.
 
-- [ ] **`src/proxy.ts`** (et non `middleware.ts`) porte la redirection des pages d'administration : `matcher: ["/admin/:path*"]`, `/admin/login` exclu ; il utilise le module de session unique (Web Crypto si le runtime l'exige) ; test de la logique de décision (session valide, expirée, absente).
+- [ ] **`src/proxy.ts`** (et non `middleware.ts`) porte la redirection des pages d'administration : `matcher: ["/admin/:path*"]`, `/admin/login` exclu ; il utilise le module de session unique dans le runtime Node.js ; test de la logique de décision (session valide, expirée, absente).
 - [ ] Les sous-arbres d'administration qui lisent la session ou des données dynamiques sont enveloppés dans `<Suspense>` avec un repli (squelette) ; `pnpm build` passe avec `cacheComponents: true` conservé. Si cela s'avère impossible dans le temps imparti, désactiver `cacheComponents` avec un ADR (`docs/adr/`) qui explique pourquoi.
 - [ ] Le critère « middleware d'administration » ci-dessus désigne le middleware oRPC ; la redirection de pages est faite par `proxy.ts`, jamais par un composant client.
 

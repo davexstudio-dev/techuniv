@@ -1,5 +1,33 @@
 import { expect, test } from "@playwright/test"
 
+test("les commandes mobiles restent accessibles et utilisables", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/design-system")
+  const email = page.getByLabel("E-mail")
+  await expect(email).toHaveCSS("font-size", "16px")
+  expect((await email.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  await email.focus()
+  await expect(email).toBeFocused()
+  expect(await email.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe("none")
+  await expect(page.getByLabel("Message")).toHaveCSS("font-size", "16px")
+  const primary = await page.getByRole("button", { name: "Par défaut", exact: true }).boundingBox()
+  expect(primary?.height).toBeGreaterThanOrEqual(44)
+  const checkbox = page.getByRole("checkbox", { name: "J'accepte d'être recontacté" })
+  const box = await checkbox.boundingBox()
+  expect(box?.width).toBeGreaterThanOrEqual(44)
+  expect(box?.height).toBeGreaterThanOrEqual(44)
+  await page.goto("/admin")
+  const menu = page.getByRole("button", { name: "Menu administrateur" })
+  await expect(menu).toBeVisible()
+  await menu.focus()
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("menuitem", { name: "Retour au site" })).toBeVisible()
+  const toggle = page.getByRole("button", { name: "Toggle Sidebar" })
+  const toggleBox = await toggle.boundingBox()
+  expect(toggleBox?.width).toBeGreaterThanOrEqual(44)
+  expect(toggleBox?.height).toBeGreaterThanOrEqual(44)
+})
+
 test("l'accueil ouvre l'administration et son lien ramène au site public", async ({
   page,
   isMobile,
