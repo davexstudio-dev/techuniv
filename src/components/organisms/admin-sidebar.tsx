@@ -23,15 +23,23 @@ export function AdminSidebar() {
         <Brand />
       </SidebarHeader>
       <SidebarContent>
-        {navGroups.map((group, index) => (
-          <NavGroup key={`sidebar-group-${index}`} {...group} pathname={pathname ?? undefined} />
+        {navGroups.map((group) => (
+          <NavGroup
+            key={group.label ?? group.items[0]?.title}
+            {...group}
+            pathname={pathname ?? undefined}
+          />
         ))}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
           {footerNavLinks.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton className="text-muted-foreground" size="sm" render={<Link href={item.path ?? "#"} />}>
+              <SidebarMenuButton
+                className="text-muted-foreground"
+                size="sm"
+                render={<Link href={item.path ?? "#"} />}
+              >
                 {item.icon}
                 <span>{item.title}</span>
               </SidebarMenuButton>

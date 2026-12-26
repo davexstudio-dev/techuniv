@@ -1,9 +1,9 @@
 "use client"
 
-import { MotionConfig } from "motion/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { MotionConfig } from "motion/react"
+import { type ReactNode, useState } from "react"
 import { TooltipProvider } from "@/components/atoms/tooltip"
-import { useState, type ReactNode } from "react"
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -12,7 +12,9 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       {/* « user » respecte la préférence système prefers-reduced-motion */}
-      <MotionConfig reducedMotion="user"><TooltipProvider>{children}</TooltipProvider></MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider>{children}</TooltipProvider>
+      </MotionConfig>
     </QueryClientProvider>
   )
 }
