@@ -1,19 +1,26 @@
 import { expect, test } from "@playwright/test"
 
-test("l'accueil ouvre l'administration et son lien ramène au site public", async ({ page, isMobile }) => {
+test("l'accueil ouvre l'administration et son lien ramène au site public", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/")
   await expect(page.getByRole("heading", { name: "TECHUNIV", level: 1 })).toBeVisible()
   await page.getByRole("link", { name: "Administration" }).click()
   await expect(page).toHaveURL(/\/admin$/)
   await expect(page.getByRole("heading", { name: "Administration", level: 1 })).toBeVisible()
-  await expect(page.getByText("L'authentification sera ajoutée à l'étape suivante.", { exact: false })).toBeVisible()
+  await expect(
+    page.getByText("L'authentification sera ajoutée à l'étape suivante.", { exact: false }),
+  ).toBeVisible()
   if (isMobile) await page.getByRole("button", { name: "Toggle Sidebar" }).click()
   await page.getByRole("link", { name: "Site public" }).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole("heading", { name: "TECHUNIV", level: 1 })).toBeVisible()
 })
 
-test("la démonstration utilise les champs, la bascule de thème et l'API réelle", async ({ page }) => {
+test("la démonstration utilise les champs, la bascule de thème et l'API réelle", async ({
+  page,
+}) => {
   await page.goto("/")
   await page.getByRole("link", { name: "Design system" }).click()
   await expect(page).toHaveURL(/\/design-system$/)

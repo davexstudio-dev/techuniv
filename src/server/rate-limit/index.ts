@@ -10,7 +10,10 @@ export interface RateLimiter {
 type Options = { max: number; windowSeconds: number }
 
 /** Limiteur en mémoire (fenêtre fixe). Pour les tests et le développement : sans effet réel sur Vercel. */
-export function createMemoryRateLimiter({ max, windowSeconds }: Options, now: () => number = Date.now): RateLimiter {
+export function createMemoryRateLimiter(
+  { max, windowSeconds }: Options,
+  now: () => number = Date.now,
+): RateLimiter {
   const hits = new Map<string, { count: number; resetAt: number }>()
   return {
     async limit(key) {
@@ -48,7 +51,9 @@ export function createUpstashRateLimiter({ max, windowSeconds }: Options): RateL
       const result = await limiter.limit(key)
       return {
         success: result.success,
-        retryAfterSeconds: result.success ? 0 : Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
+        retryAfterSeconds: result.success
+          ? 0
+          : Math.max(1, Math.ceil((result.reset - Date.now()) / 1000)),
       }
     },
   }

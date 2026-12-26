@@ -18,7 +18,9 @@ export function DesignSystemContent() {
     <DesignSystemTemplate>
       <Showcase name="Button">
         <Showcase.Title />
-        <Showcase.Description>Action principale ou secondaire, avec états désactivé et tailles.</Showcase.Description>
+        <Showcase.Description>
+          Action principale ou secondaire, avec états désactivé et tailles.
+        </Showcase.Description>
         <Showcase.Preview>
           <Button>Par défaut</Button>
           <Button variant="secondary">Secondaire</Button>
@@ -35,7 +37,9 @@ export function DesignSystemContent() {
 
       <Showcase name="Badge">
         <Showcase.Title />
-        <Showcase.Description>Étiquette courte pour un statut ou une catégorie.</Showcase.Description>
+        <Showcase.Description>
+          Étiquette courte pour un statut ou une catégorie.
+        </Showcase.Description>
         <Showcase.Preview>
           <Badge>Par défaut</Badge>
           <Badge variant="secondary">Secondaire</Badge>
@@ -47,7 +51,9 @@ export function DesignSystemContent() {
 
       <Showcase name="Champs">
         <Showcase.Title />
-        <Showcase.Description>Label, Input, Textarea et Checkbox, en état normal et désactivé.</Showcase.Description>
+        <Showcase.Description>
+          Label, Input, Textarea et Checkbox, en état normal et désactivé.
+        </Showcase.Description>
         <Showcase.Preview>
           <div className="flex w-full max-w-sm flex-col gap-3">
             <Label htmlFor="ds-email">E-mail</Label>
@@ -90,7 +96,9 @@ export function DesignSystemContent() {
 
       <Showcase name="BlurText">
         <Showcase.Title level="molécule" />
-        <Showcase.Description>Texte qui se précise à l&apos;apparition (registre @react-bits, Motion).</Showcase.Description>
+        <Showcase.Description>
+          Texte qui se précise à l&apos;apparition (registre @react-bits, Motion).
+        </Showcase.Description>
         <Showcase.Preview>
           <BlurText text="Du code, de la formation, de la R&D." className="text-xl font-semibold" />
         </Showcase.Preview>
@@ -99,7 +107,9 @@ export function DesignSystemContent() {
 
       <Showcase name="ApiStatus">
         <Showcase.Title level="molécule" />
-        <Showcase.Description>Appelle l&apos;opération health.check du contrat oRPC via TanStack Query.</Showcase.Description>
+        <Showcase.Description>
+          Appelle l&apos;opération health.check du contrat oRPC via TanStack Query.
+        </Showcase.Description>
         <Showcase.Preview>
           <ApiStatus />
         </Showcase.Preview>

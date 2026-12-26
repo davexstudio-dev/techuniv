@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/admin" }))
 
-import Home from "@/app/page"
 import Admin from "@/app/admin/page"
+import Home from "@/app/page"
 
 describe("Pages publiques", () => {
   it("l'accueil présente TECHUNIV et pointe vers l'administration", () => {
@@ -16,7 +16,11 @@ describe("Pages publiques", () => {
   it("l'administration affiche son titre, son menu et ses sections", () => {
     render(<Admin />)
     expect(screen.getByRole("heading", { name: "Administration" })).toBeInTheDocument()
-    expect(screen.getAllByRole("link", { name: "Vue d'ensemble" }).some((l) => l.getAttribute("href") === "/admin")).toBe(true)
+    expect(
+      screen
+        .getAllByRole("link", { name: "Vue d'ensemble" })
+        .some((l) => l.getAttribute("href") === "/admin"),
+    ).toBe(true)
     expect(screen.getByRole("link", { name: "Site public" })).toHaveAttribute("href", "/")
     expect(screen.getByText("Blog")).toBeInTheDocument()
   })

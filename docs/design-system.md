@@ -17,7 +17,7 @@ Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire �
 - Un atome n'importe jamais une molécule, une molécule n'importe jamais un organisme : les imports vont toujours vers le bas.
 - Pas de requête de données ni de logique métier dans les atomes et les molécules.
 - Couleurs et rayons via les jetons sémantiques (`bg-primary`, `text-muted-foreground`), jamais de valeurs en dur.
-- Les composants shadcn sont installés avec `npx shadcn@latest add <nom>` et atterrissent dans `atoms`. On ne modifie un atome que pour une raison de design commune à tout le site.
+- Les composants shadcn sont installés avec `pnpm dlx shadcn@latest add <nom>` et atterrissent dans `atoms`. On ne modifie un atome que pour une raison de design commune à tout le site.
 - Registres : `@efferd` pour les blocs (à déplacer dans `organisms` après installation, imports corrigés) et `@coss` seulement pour ce que shadcn ne fournit pas.
 
 ## État actuel

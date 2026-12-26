@@ -12,16 +12,16 @@ Livraison prévue le samedi 9 janvier 2027 à 10 h (Abidjan).
 ## Installation
 
 ```bash
-npm install
-cp .env.example .env.local
-npm run dev
+pnpm install
+echo "ADMIN_PASSWORD=change-me-please" > .env.local   # variables décrites dans .env.schema
+pnpm dev
 ```
 
 Le site tourne sur http://localhost:3000, l'administration sur `/admin`.
 
 ## Tests et sécurité
 
-Installer Chromium une fois avec `npx playwright install chromium`, puis lancer `npm run build` et `npm run test:e2e` : Playwright démarre le build sur le port 3101 et teste les parcours existants sur ordinateur et mobile. `npm test` exécute les tests unitaires et d'intégration. En CI, le navigateur est installé avec ses dépendances système ; `npm audit --audit-level=high` vérifie les dépendances et CodeQL analyse le code JavaScript et TypeScript.
+Installer Chromium une fois avec `pnpm exec playwright install chromium`, puis lancer `pnpm build` et `pnpm test:e2e` : Playwright démarre le build sur le port 3101 et teste les parcours existants sur ordinateur et mobile. `pnpm test` exécute les tests unitaires et d'intégration. En CI, le navigateur est installé avec ses dépendances système ; `pnpm audit --audit-level=high` vérifie les dépendances et CodeQL analyse le code JavaScript et TypeScript.
 
 ## Fonctions
 
