@@ -7,7 +7,15 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!next-env.d.ts", "!env.d.ts", "!.next", "!pnpm-lock.yaml", "!**/*.md", "!docs/ruleset-main.json"]
+    "includes": [
+      "**",
+      "!next-env.d.ts",
+      "!env.d.ts",
+      "!.next",
+      "!pnpm-lock.yaml",
+      "!**/*.md",
+      "!docs/ruleset-main.json"
+    ]
   },
   "formatter": {
     "enabled": true,
