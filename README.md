@@ -27,7 +27,7 @@ pnpm env:check   # valide les variables
 pnpm dev
 ```
 
-Le site tourne sur http://localhost:3000, l'administration (protégée par mot de passe) sur `/admin` et le design system sur `/design-system`.
+Le site tourne sur http://localhost:3000, l'administration (protégée par mot de passe) sur `/admin` et le design system sur `/design-system` (local et previews, pas en production).
 
 | Commande | Rôle |
 | --- | --- |

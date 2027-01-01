@@ -22,7 +22,8 @@ Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire �
 
 ## État actuel
 
-- **Page de démonstration** : `/design-system` (publique, non indexée) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
+- **Page de démonstration** : `/design-system` (non indexée, en local et sur les previews Vercel seulement) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
+- **Bouton** : `disabled`, `loading` (avec `loadingText`) et `error` ; le message d'erreur se place à côté du bouton.
 - **Molécules** : `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
 - **Organismes** : `design-system-content`, `admin-sidebar`, `admin-header`. **Gabarits** : `design-system-template`, `admin-template`.
 - **Administration** : bloc `@efferd/app-shell-3` installé depuis le registre, puis rangé par niveaux (atomes `sidebar`, `sheet`, `tooltip`, `dropdown-menu`, `breadcrumb`, `collapsible`, `kbd`, `card`), traduit et nettoyé du contenu de démonstration (logo, utilisateur et liens d'Efferd retirés). La navigation vit dans `src/config/admin-nav.tsx`.

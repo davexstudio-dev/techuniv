@@ -19,7 +19,7 @@ function useShowcase() {
 function Showcase({ name, children }: { name: string; children: ReactNode }) {
   return (
     <ShowcaseContext.Provider value={{ name }}>
-      <section aria-labelledby={`sc-${name}`} className="flex flex-col gap-3">
+      <section aria-labelledby={`sc-${name.replaceAll(" ", "-")}`} className="flex flex-col gap-3">
         {children}
       </section>
     </ShowcaseContext.Provider>
@@ -30,7 +30,7 @@ function Title({ level = "atome" }: { level?: string }) {
   const { name } = useShowcase()
   return (
     <div className="flex items-center gap-2">
-      <h3 id={`sc-${name}`} className="text-base font-semibold">
+      <h3 id={`sc-${name.replaceAll(" ", "-")}`} className="text-base font-semibold">
         {name}
       </h3>
       <Badge variant="outline">{level}</Badge>

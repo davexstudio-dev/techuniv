@@ -84,8 +84,13 @@ export function AdminLoginForm() {
           mot de passe dans la configuration de l&apos;hébergement, puis redéploie le site.
         </p>
       )}
-      <Button type="submit" className="h-11 text-sm" disabled={login.isPending}>
-        {login.isPending ? "Connexion…" : "Se connecter"}
+      <Button
+        type="submit"
+        className="h-11 text-sm"
+        loading={login.isPending}
+        loadingText="Connexion…"
+      >
+        Se connecter
       </Button>
       <p className="text-xs text-muted-foreground">
         Le message d&apos;erreur ne dit jamais ce qui est faux. Les tentatives répétées sont
