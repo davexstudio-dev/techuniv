@@ -18,7 +18,7 @@
 
 ## 3. Marque
 
-- **Direction** : sobre et technique [proposé]. Palette mauve neutre (`baseColor: mauve`) avec un vert émeraude comme couleur d'action, angles droits hérités de `base-lyra`, beaucoup d'air.
+- **Direction** : sobre et technique [proposé]. Palette mauve neutre (`baseColor: mauve`) avec un vert émeraude comme couleur d'action, coins arrondis (boutons en pilule, cartes et champs arrondis) à la place des angles droits de `base-lyra`, beaucoup d'air.
 - **Personnalité** : fiable, précis, accessible ; à éviter : tape-à-l'œil, corporate froid, ludique.
 - **Nom, logo, mascotte** : molécule `Brand` existante ; pas de logo définitif (à définir).
 - **Autres directions écartées** : néo-brutaliste (fatigue visuelle sur de longs billets).

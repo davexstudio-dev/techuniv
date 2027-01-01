@@ -44,7 +44,7 @@ function Description({ children }: { children: ReactNode }) {
 
 function Preview({ children }: { children: ReactNode }) {
   return (
-    <div className="bg-card text-card-foreground flex flex-wrap items-center gap-3 border p-4">
+    <div className="bg-card text-card-foreground flex flex-wrap items-center gap-3 rounded-2xl border p-4">
       {children}
     </div>
   )
