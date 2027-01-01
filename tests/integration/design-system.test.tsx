@@ -18,6 +18,14 @@ beforeAll(() => {
 })
 
 describe("Page /design-system", () => {
+  it("n'existe pas en production", () => {
+    vi.stubEnv("VERCEL_ENV", "production")
+    expect(() => DesignSystemPage()).toThrow()
+    vi.stubEnv("VERCEL_ENV", "preview")
+    expect(() => DesignSystemPage()).not.toThrow()
+    vi.unstubAllEnvs()
+  })
+
   it("n'est pas indexée", () => {
     expect(metadata.robots).toMatchObject({ index: false, follow: false })
   })
@@ -28,7 +36,16 @@ describe("Page /design-system", () => {
         <DesignSystemPage />
       </QueryClientProvider>,
     )
-    for (const name of ["Button", "Badge", "Champs", "Avatar", "Skeleton"]) {
+    for (const name of [
+      "Button",
+      "Bouton désactivé",
+      "Bouton en chargement",
+      "Bouton en erreur",
+      "Badge",
+      "Champs",
+      "Avatar",
+      "Skeleton",
+    ]) {
       expect(screen.getByRole("heading", { name })).toBeInTheDocument()
     }
     expect(await screen.findByText("API ok")).toBeInTheDocument()

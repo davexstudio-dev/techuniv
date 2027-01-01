@@ -1,9 +1,13 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { Alert02Icon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { Spinner } from "@/components/atoms/spinner"
+
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-xs font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding text-xs font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-busy:cursor-progress aria-busy:data-disabled:opacity-80 data-error:border-destructive data-error:ring-1 data-error:ring-destructive/30 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -37,18 +41,43 @@ const buttonVariants = cva(
   },
 )
 
+type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & {
+    /** Action en cours : indicateur, clics bloqués, le focus reste sur le bouton. */
+    loading?: boolean
+    /** Libellé pendant le chargement ; sinon le libellé normal reste affiché. */
+    loadingText?: React.ReactNode
+    /** La dernière action a échoué : bordure et icône. Le message se place à côté. */
+    error?: boolean
+  }
+
 function Button({
   className,
   variant = "default",
   size = "default",
+  loading = false,
+  loadingText,
+  error = false,
+  disabled,
+  focusableWhenDisabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonProps) {
+  // Un bouton réduit à une icône la remplace par l'indicateur, faute de place pour les deux.
+  const iconOnly = size?.startsWith("icon")
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      disabled={disabled || loading}
+      focusableWhenDisabled={focusableWhenDisabled ?? loading}
+      aria-busy={loading || undefined}
+      data-error={(error && !loading) || undefined}
       {...props}
-    />
+    >
+      {loading ? <Spinner /> : error && <HugeiconsIcon icon={Alert02Icon} aria-hidden />}
+      {loading ? !iconOnly && (loadingText ?? children) : (!error || !iconOnly) && children}
+    </ButtonPrimitive>
   )
 }
 

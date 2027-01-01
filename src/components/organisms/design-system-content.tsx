@@ -2,7 +2,6 @@
 
 import { Avatar, AvatarFallback } from "@/components/atoms/avatar"
 import { Badge } from "@/components/atoms/badge"
-import { Button } from "@/components/atoms/button"
 import { Checkbox } from "@/components/atoms/checkbox"
 import { Input } from "@/components/atoms/input"
 import { Label } from "@/components/atoms/label"
@@ -10,30 +9,14 @@ import { Skeleton } from "@/components/atoms/skeleton"
 import { Textarea } from "@/components/atoms/textarea"
 import { ApiStatus } from "@/components/molecules/api-status"
 import BlurText from "@/components/molecules/BlurText"
+import { ButtonShowcases } from "@/components/molecules/button-showcases"
 import { Showcase } from "@/components/molecules/showcase"
 import { DesignSystemTemplate } from "@/components/templates/design-system-template"
 
 export function DesignSystemContent() {
   return (
     <DesignSystemTemplate>
-      <Showcase name="Button">
-        <Showcase.Title />
-        <Showcase.Description>
-          Action principale ou secondaire, avec états désactivé et tailles.
-        </Showcase.Description>
-        <Showcase.Preview>
-          <Button>Par défaut</Button>
-          <Button variant="secondary">Secondaire</Button>
-          <Button variant="outline">Contour</Button>
-          <Button variant="ghost">Fantôme</Button>
-          <Button variant="destructive">Destructif</Button>
-          <Button variant="link">Lien</Button>
-          <Button size="sm">Petit</Button>
-          <Button size="lg">Grand</Button>
-          <Button disabled>Désactivé</Button>
-        </Showcase.Preview>
-        <Showcase.End />
-      </Showcase>
+      <ButtonShowcases />
 
       <Showcase name="Badge">
         <Showcase.Title />
@@ -52,7 +35,7 @@ export function DesignSystemContent() {
       <Showcase name="Champs">
         <Showcase.Title />
         <Showcase.Description>
-          Label, Input, Textarea et Checkbox, en état normal et désactivé.
+          Label, Input, Textarea et Checkbox, en état normal, en erreur et désactivé.
         </Showcase.Description>
         <Showcase.Preview>
           <div className="flex w-full max-w-sm flex-col gap-3">
@@ -60,7 +43,17 @@ export function DesignSystemContent() {
             <Input id="ds-email" type="email" placeholder="vous@exemple.com" />
             <Label htmlFor="ds-msg">Message</Label>
             <Textarea id="ds-msg" placeholder="Décrivez votre besoin" />
-            <Input disabled placeholder="Désactivé" />
+            <Label htmlFor="ds-invalide">Téléphone</Label>
+            <Input
+              id="ds-invalide"
+              defaultValue="07 00"
+              aria-invalid
+              aria-describedby="ds-invalide-erreur"
+            />
+            <p id="ds-invalide-erreur" className="text-sm text-destructive">
+              Numéro incomplet : saisissez 10 chiffres.
+            </p>
+            <Input disabled aria-label="Champ désactivé" placeholder="Désactivé" />
             <div className="flex items-center gap-2">
               <Checkbox id="ds-ok" />
               <Label htmlFor="ds-ok">J&apos;accepte d&apos;être recontacté</Label>

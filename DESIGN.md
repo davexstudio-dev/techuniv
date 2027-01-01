@@ -56,8 +56,8 @@
 
 - **Génériques** : `src/components/atoms` (style shadcn `base-lyra`, famille Base UI). `atoms/` est la couche `ui` générée par la CLI shadcn : la composition entre primitives shadcn y est tolérée (ex. `sidebar`).
 - **Métier** : molécules, organismes et gabarits dans `src/components/*` ; contenus versionnés dans `src/content/`.
-- **Modifications appliquées aux composants installés** (à refaire après un `add --overwrite`) : aucune pour l'instant. Le ticket #14 rend les tailles tactiles responsives par défaut.
-- **Page de démonstration** : `/design-system`, publique mais `noindex` ; son lien ne figure pas dans la page d'accueil, seulement dans le README et le pied de `/admin`. [proposé]
+- **Modifications appliquées aux composants installés** (à refaire après un `add --overwrite`) : `button` accepte `loading`, `loadingText` et `error` (avec l'atome `spinner`). Le ticket #14 rend les tailles tactiles responsives par défaut.
+- **Page de démonstration** : `/design-system`, `noindex`, ouverte en local et sur les previews Vercel, absente de la production (`src/lib/design-system.ts`). Lien sur la page d'accueil hors production ; aucun lien dans `/admin`. [validé, 2027-01-01]
 
 ## 8. Registres shadcn autorisés
 
@@ -89,5 +89,4 @@ npm run dev   # http://localhost:3000, démonstration sur /design-system
 ## 11. Questions ouvertes
 
 - Logo et identité définitifs de TECHUNIV.
-- `/design-system` reste-t-il accessible en production pour l'évaluateur ? (proposé : oui, `noindex`)
 - Tutoiement ou vouvoiement : à confirmer.

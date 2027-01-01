@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 
 import { DesignSystemContent } from "@/components/organisms/design-system-content"
+import { isDesignSystemEnabled } from "@/lib/design-system"
 
 export const metadata: Metadata = {
   title: "Design system",
@@ -8,5 +10,6 @@ export const metadata: Metadata = {
 }
 
 export default function DesignSystemPage() {
+  if (!isDesignSystemEnabled()) notFound()
   return <DesignSystemContent />
 }

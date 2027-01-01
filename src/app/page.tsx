@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { buttonVariants } from "@/components/atoms/button"
+import { isDesignSystemEnabled } from "@/lib/design-system"
 
 export default function Home() {
   return (
@@ -14,9 +15,11 @@ export default function Home() {
         <Link href="/admin" className={buttonVariants({ variant: "outline" })}>
           Administration
         </Link>
-        <Link href="/design-system" className={buttonVariants({ variant: "link" })}>
-          Design system
-        </Link>
+        {isDesignSystemEnabled() && (
+          <Link href="/design-system" className={buttonVariants({ variant: "link" })}>
+            Design system
+          </Link>
+        )}
       </div>
     </main>
   )

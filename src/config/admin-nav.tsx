@@ -1,4 +1,4 @@
-import { DashboardSquare01Icon, Home01Icon, PaintBoardIcon } from "@hugeicons/core-free-icons"
+import { DashboardSquare01Icon, Home01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import type { ReactNode } from "react"
 
@@ -29,11 +29,6 @@ export const navGroups: SidebarNavGroup[] = [
 
 export const footerNavLinks: SidebarNavItem[] = [
   { title: "Site public", path: "/", icon: <HugeiconsIcon icon={Home01Icon} strokeWidth={2} /> },
-  {
-    title: "Design system",
-    path: "/design-system",
-    icon: <HugeiconsIcon icon={PaintBoardIcon} strokeWidth={2} />,
-  },
 ]
 
 export const navLinks: SidebarNavItem[] = [
