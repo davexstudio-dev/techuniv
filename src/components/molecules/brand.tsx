@@ -5,7 +5,7 @@ export function Brand() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2 font-semibold tracking-tight"
+      className="flex items-center gap-2 font-semibold tracking-tight max-md:min-h-11"
       aria-label="TECHUNIV, retour à l'accueil"
     >
       <span

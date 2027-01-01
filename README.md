@@ -22,11 +22,12 @@ Le site est en cours de construction : le socle serveur, le design system et un 
 pnpm install
 # Créer .env.local avec les variables décrites dans .env.schema.
 # ADMIN_PASSWORD est obligatoire (8 caractères minimum).
+# ADMIN_EMAIL et ADMIN_SESSION_SECRET (32 caractères minimum pour le secret) sont nécessaires pour se connecter à /admin.
 pnpm env:check   # valide les variables
 pnpm dev
 ```
 
-Le site tourne sur http://localhost:3000, l'administration (gabarit vide) sur `/admin` et le design system sur `/design-system`.
+Le site tourne sur http://localhost:3000, l'administration (protégée par mot de passe) sur `/admin` et le design system sur `/design-system`.
 
 | Commande | Rôle |
 | --- | --- |
@@ -48,10 +49,10 @@ La CI exécute : qualité (lint, types, contrastes), tests unitaires, tests d'in
 | Socle : Next.js, CI, tests, variables validées (varlock), clients Supabase | Réalisé |
 | API oRPC : contrat de santé, limitation de débit | Réalisé |
 | Design system et page `/design-system` | Réalisé |
-| Gabarit d'administration (`/admin` vide, sans connexion) | Réalisé (maquette) |
+| Gabarit d'administration (`/admin`, sections à venir) | Réalisé (maquette) |
 | Contexte serveur étendu, ports de stockage et de mail en mémoire | À développer |
 | Socle mobile du design system (liste responsive, cibles tactiles) | À développer |
-| Connexion à l'administration | À développer |
+| Connexion à l'administration | Réalisé |
 | Blog public avec commentaires modérés | À développer |
 | Mot du freelancer et R&D | À développer |
 | Réalisations avec démonstrations à l'apparition | À développer |
@@ -74,4 +75,7 @@ Les croquis cités par l'énoncé n'ont pas été transmis.
 ## Choix de conception
 
 - Une seule application Next.js, administration sous `/admin`.
+- Session d'administration sans état côté serveur : un cookie signé de 8 heures. La déconnexion le supprime du navigateur, mais un cookie volé reste valable jusqu'à son expiration. Changer `ADMIN_SESSION_SECRET` ferme toutes les sessions.
+- Sans adresse IP transmise par l'hébergeur (hors Vercel), les visiteurs partagent un même compteur : des essais répétés peuvent bloquer la connexion 15 minutes.
+- Sans Upstash, la limitation des essais est tenue en mémoire par instance : elle ne protège pas réellement la production.
 - Aucun secret dans le dépôt : les clés vont dans `.env.local` en local et dans les variables d'environnement de Vercel.

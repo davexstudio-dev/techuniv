@@ -13,7 +13,7 @@ export default function Admin() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Administration</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Espace réservé. L&apos;authentification sera ajoutée à l&apos;étape suivante.
+          Espace réservé. Les sections arrivent avec les prochaines étapes.
         </p>
       </div>
       <section aria-label="Sections à venir" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
