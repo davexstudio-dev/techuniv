@@ -6,12 +6,10 @@ import { z } from "zod"
  * Chaque contrat de fonctionnalité part de `base` et ajoute ses propres schémas.
  */
 export const baseErrors = {
-  INPUT_INVALID: {
-    status: 422,
-    message: "Les données envoyées sont invalides.",
-    data: z.object({
-      issues: z.array(z.object({ path: z.string(), message: z.string() })),
-    }),
+  // Un échec de schéma est le `BAD_REQUEST` natif d'oRPC, avec les champs fautifs.
+  NOT_FOUND: {
+    status: 404,
+    message: "Élément introuvable.",
   },
   RATE_LIMITED: {
     status: 429,
