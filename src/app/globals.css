@@ -5,6 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-status-success: var(--status-success);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-info: var(--status-info);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-bg: var(--status-danger-bg);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -81,6 +89,14 @@
   --sidebar-accent-foreground: oklch(0.212 0.019 322.12);
   --sidebar-border: oklch(0.922 0.005 325.62);
   --sidebar-ring: oklch(0.711 0.019 323.02);
+  --status-success: oklch(0.45 0.11 155);
+  --status-success-bg: oklch(0.96 0.03 155);
+  --status-warning: oklch(0.46 0.1 70);
+  --status-warning-bg: oklch(0.96 0.04 85);
+  --status-info: oklch(0.46 0.13 250);
+  --status-info-bg: oklch(0.96 0.02 250);
+  --status-danger: oklch(0.48 0.19 27);
+  --status-danger-bg: oklch(0.96 0.02 20);
 }
 
 .dark {
@@ -115,6 +131,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.542 0.034 322.5);
+  --status-success: oklch(0.85 0.13 155);
+  --status-success-bg: oklch(0.27 0.05 155);
+  --status-warning: oklch(0.86 0.12 85);
+  --status-warning-bg: oklch(0.28 0.05 75);
+  --status-info: oklch(0.83 0.09 245);
+  --status-info-bg: oklch(0.28 0.06 255);
+  --status-danger: oklch(0.82 0.11 22);
+  --status-danger-bg: oklch(0.28 0.08 25);
 }
 
 @layer base {
@@ -131,4 +155,11 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Texte à lire longuement : billets, mot du freelancer, R&D. */
+@utility texte-lecture {
+  max-width: 65ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }

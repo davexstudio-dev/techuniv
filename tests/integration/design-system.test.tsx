@@ -1,21 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen } from "@testing-library/react"
-import { beforeAll, describe, expect, it, vi } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import DesignSystemPage, { metadata } from "@/app/design-system/page"
+import { axeViolations } from "../axe"
 
 vi.mock("@/lib/orpc", () => ({
   api: { health: { check: async () => ({ status: "ok", time: new Date().toISOString() }) } },
 }))
-
-beforeAll(() => {
-  class IO {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  vi.stubGlobal("IntersectionObserver", IO)
-})
 
 describe("Page /design-system", () => {
   it("n'existe pas en production", () => {
@@ -45,9 +37,23 @@ describe("Page /design-system", () => {
       "Champs",
       "Avatar",
       "Skeleton",
+      "StatusBadge",
+      "ResponsiveList",
+      "Cibles tactiles",
+      "HoneypotField",
     ]) {
       expect(screen.getByRole("heading", { name })).toBeInTheDocument()
     }
     expect(await screen.findByText("API ok")).toBeInTheDocument()
   })
+
+  it("passe les règles d'accessibilité axe", async () => {
+    const { container } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <DesignSystemPage />
+      </QueryClientProvider>,
+    )
+    await screen.findByText("API ok")
+    expect(await axeViolations(container)).toEqual([])
+  }, 20_000)
 })

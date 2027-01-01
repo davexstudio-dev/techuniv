@@ -2,7 +2,6 @@
 
 import { Avatar, AvatarFallback } from "@/components/atoms/avatar"
 import { Badge } from "@/components/atoms/badge"
-import { Checkbox } from "@/components/atoms/checkbox"
 import { Input } from "@/components/atoms/input"
 import { Label } from "@/components/atoms/label"
 import { Skeleton } from "@/components/atoms/skeleton"
@@ -10,6 +9,8 @@ import { Textarea } from "@/components/atoms/textarea"
 import { ApiStatus } from "@/components/molecules/api-status"
 import BlurText from "@/components/molecules/BlurText"
 import { ButtonShowcases } from "@/components/molecules/button-showcases"
+import { CheckboxField } from "@/components/molecules/checkbox-field"
+import { FoundationShowcases } from "@/components/molecules/foundation-showcases"
 import { Showcase } from "@/components/molecules/showcase"
 import { DesignSystemTemplate } from "@/components/templates/design-system-template"
 
@@ -17,6 +18,7 @@ export function DesignSystemContent() {
   return (
     <DesignSystemTemplate>
       <ButtonShowcases />
+      <FoundationShowcases />
 
       <Showcase name="Badge">
         <Showcase.Title />
@@ -54,10 +56,7 @@ export function DesignSystemContent() {
               Numéro incomplet : saisissez 10 chiffres.
             </p>
             <Input disabled aria-label="Champ désactivé" placeholder="Désactivé" />
-            <div className="flex items-center gap-2">
-              <Checkbox id="ds-ok" />
-              <Label htmlFor="ds-ok">J&apos;accepte d&apos;être recontacté</Label>
-            </div>
+            <CheckboxField label="J'accepte d'être recontacté" />
           </div>
         </Showcase.Preview>
         <Showcase.End />

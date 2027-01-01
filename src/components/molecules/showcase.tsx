@@ -30,9 +30,9 @@ function Title({ level = "atome" }: { level?: string }) {
   const { name } = useShowcase()
   return (
     <div className="flex items-center gap-2">
-      <h3 id={`sc-${name.replaceAll(" ", "-")}`} className="text-base font-semibold">
+      <h2 id={`sc-${name.replaceAll(" ", "-")}`} className="text-base font-semibold">
         {name}
-      </h3>
+      </h2>
       <Badge variant="outline">{level}</Badge>
     </div>
   )

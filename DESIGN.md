@@ -49,14 +49,14 @@
 ## 6. Jetons et typographie
 
 - **Jetons** : `src/app/globals.css` (`:root` et `.dark`), exposés au thème Tailwind par `@theme inline`.
-- **Palette** : `--primary` émeraude (actions), `--destructive` (erreurs), `--muted-foreground` (texte discret). `--input` (bordure de champ) et `--ring` (focus) sont des jetons d'interface : **3:1 minimum** sur le fond, opaques, jamais dilués par une opacité. `--border` reste un séparateur décoratif discret. **Statuts** : `status-*` (succès, alerte, info, danger) avec leur `-bg`, chacun avec icône et mot, à ajouter par le ticket #14 ; le sens ne passe jamais par la couleur seule.
+- **Palette** : `--primary` émeraude (actions), `--destructive` (erreurs), `--muted-foreground` (texte discret). `--input` (bordure de champ) et `--ring` (focus) sont des jetons d'interface : **3:1 minimum** sur le fond, opaques, jamais dilués par une opacité. `--border` reste un séparateur décoratif discret. **Statuts** : `status-*` (succès, alerte, info, danger) avec leur `-bg`, chacun avec icône et mot, portés par `StatusBadge` ; le sens ne passe jamais par la couleur seule.
 - **Police** : Geist Sans et Geist Mono via `next/font`, auto-hébergées.
 
 ## 7. Composants
 
 - **Génériques** : `src/components/atoms` (style shadcn `base-lyra`, famille Base UI). `atoms/` est la couche `ui` générée par la CLI shadcn : la composition entre primitives shadcn y est tolérée (ex. `sidebar`).
 - **Métier** : molécules, organismes et gabarits dans `src/components/*` ; contenus versionnés dans `src/content/`.
-- **Modifications appliquées aux composants installés** (à refaire après un `add --overwrite`) : `button` accepte `loading`, `loadingText` et `error` (avec l'atome `spinner`). Le ticket #14 rend les tailles tactiles responsives par défaut.
+- **Modifications appliquées aux composants installés** (à refaire après un `add --overwrite`) : `button` accepte `loading`, `loadingText` et `error` (avec l'atome `spinner`). Sous 768 px, boutons, champs et lignes de case font 44 px par défaut (`max-md:`), avec un texte de 16 px ; le focus est un anneau opaque de 2 px.
 - **Page de démonstration** : `/design-system`, `noindex`, ouverte en local et sur les previews Vercel, absente de la production (`src/lib/design-system.ts`). Lien sur la page d'accueil hors production ; aucun lien dans `/admin`. [validé, 2027-01-01]
 
 ## 8. Registres shadcn autorisés
