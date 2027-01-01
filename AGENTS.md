@@ -33,3 +33,11 @@ Contexte unique : un `GLOSSARY.md` à la racine et les ADR dans `docs/adr/`. Voi
 ### External peers
 
 Mode `auto` (adaptateur choisi selon l'hôte, modèle par défaut, effort `high`). Voir `docs/agents/cross-model.json`.
+
+## Outils
+
+Gestionnaire de paquets : **pnpm** (jamais npm). Lint et format : **Biome** (`biome.json`). Variables d'environnement : **varlock** (schéma dans `.env.schema`, `pnpm env:check` pour valider). Validation des données : **zod**.
+
+## Lint
+
+Après toute modification, lancer `pnpm lint` (ou `pnpm lint:fix` pour corriger et formater) et corriger toutes les erreurs.

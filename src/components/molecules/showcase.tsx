@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, type ReactNode } from "react"
+import { createContext, type ReactNode, useContext } from "react"
 
 import { Badge } from "@/components/atoms/badge"
 import { Separator } from "@/components/atoms/separator"
