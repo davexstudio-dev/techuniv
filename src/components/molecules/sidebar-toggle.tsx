@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/atoms/tool
 export function SidebarToggle() {
   return (
     <Tooltip>
-      <TooltipTrigger delay={1000} render={<SidebarTrigger />} />
+      <TooltipTrigger delay={1000} render={<SidebarTrigger className="max-md:size-11" />} />
       <TooltipContent className="px-2 py-1" side="right">
         Afficher ou masquer le menu{" "}
         <KbdGroup>

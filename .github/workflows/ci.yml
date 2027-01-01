@@ -17,6 +17,8 @@ env:
   NODE_VERSION: "22"
   # Valeur factice : varlock exige ADMIN_PASSWORD pour build et e2e (jamais un vrai secret en CI).
   ADMIN_PASSWORD: ci-placeholder-not-a-secret
+  ADMIN_EMAIL: admin@example.com
+  ADMIN_SESSION_SECRET: ci-placeholder-session-secret-not-a-secret
 
 jobs:
   # Étape 1 : qualité statique

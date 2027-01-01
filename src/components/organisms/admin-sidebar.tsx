@@ -36,7 +36,7 @@ export function AdminSidebar() {
           {footerNavLinks.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
-                className="text-muted-foreground"
+                className="text-muted-foreground max-md:min-h-11"
                 size="sm"
                 render={<Link href={item.path ?? "#"} />}
               >

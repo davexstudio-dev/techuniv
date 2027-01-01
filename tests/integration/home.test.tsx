@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
@@ -14,7 +15,11 @@ describe("Pages publiques", () => {
   })
 
   it("l'administration affiche son titre, son menu et ses sections", () => {
-    render(<Admin />)
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <Admin />
+      </QueryClientProvider>,
+    )
     expect(screen.getByRole("heading", { name: "Administration" })).toBeInTheDocument()
     expect(
       screen

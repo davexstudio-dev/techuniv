@@ -31,7 +31,12 @@ export function NavGroup({ label, items, pathname }: SidebarNavGroup & { pathnam
             {item.subItems?.length ? (
               <>
                 <CollapsibleTrigger
-                  render={<SidebarMenuButton isActive={item.path === pathname} />}
+                  render={
+                    <SidebarMenuButton
+                      className="max-md:min-h-11"
+                      isActive={item.path === pathname}
+                    />
+                  }
                 >
                   {item.icon}
                   <span>{item.title}</span>
@@ -46,6 +51,7 @@ export function NavGroup({ label, items, pathname }: SidebarNavGroup & { pathnam
                     {item.subItems?.map((subItem) => (
                       <SidebarMenuSubItem key={subItem.title}>
                         <SidebarMenuSubButton
+                          className="max-md:min-h-11"
                           isActive={subItem.path === pathname}
                           render={<Link href={subItem.path ?? "#"} />}
                         >
@@ -59,6 +65,7 @@ export function NavGroup({ label, items, pathname }: SidebarNavGroup & { pathnam
               </>
             ) : (
               <SidebarMenuButton
+                className="max-md:min-h-11"
                 isActive={item.path === pathname}
                 render={<Link href={item.path ?? "#"} />}
               >

@@ -1,21 +1,27 @@
 import { expect, test } from "@playwright/test"
 
-test("l'accueil ouvre l'administration et son lien ramène au site public", async ({
+test("l'administration exige une connexion, puis permet de se déconnecter", async ({
   page,
   isMobile,
 }) => {
+  // Un compteur de limitation par projet, pour que les essais de l'un ne bloquent pas l'autre.
+  await page.setExtraHTTPHeaders({ "x-real-ip": isMobile ? "10.0.0.2" : "10.0.0.1" })
   await page.goto("/")
-  await expect(page.getByRole("heading", { name: "TECHUNIV", level: 1 })).toBeVisible()
   await page.getByRole("link", { name: "Administration" }).click()
+  await expect(page).toHaveURL(/\/admin\/login$/)
+  await page.getByLabel("E-mail").fill(process.env.ADMIN_EMAIL ?? "")
+  await page.getByLabel("Mot de passe").fill("mauvais-mot-de-passe")
+  await page.getByRole("button", { name: "Se connecter" }).click()
+  await expect(page.getByText("Identifiants incorrects.")).toBeVisible()
+  await page.getByLabel("Mot de passe").fill(process.env.ADMIN_PASSWORD ?? "")
+  await page.getByRole("button", { name: "Se connecter" }).click()
   await expect(page).toHaveURL(/\/admin$/)
   await expect(page.getByRole("heading", { name: "Administration", level: 1 })).toBeVisible()
-  await expect(
-    page.getByText("L'authentification sera ajoutée à l'étape suivante.", { exact: false }),
-  ).toBeVisible()
-  if (isMobile) await page.getByRole("button", { name: "Toggle Sidebar" }).click()
-  await page.getByRole("link", { name: "Site public" }).click()
-  await expect(page).toHaveURL(/\/$/)
-  await expect(page.getByRole("heading", { name: "TECHUNIV", level: 1 })).toBeVisible()
+  await page.getByRole("button", { name: "Menu administrateur" }).click()
+  await page.getByRole("menuitem", { name: "Se déconnecter" }).click()
+  await expect(page).toHaveURL(/\/admin\/login$/)
+  await page.goto("/admin")
+  await expect(page).toHaveURL(/\/admin\/login$/)
 })
 
 test("la démonstration utilise les champs, la bascule de thème et l'API réelle", async ({
