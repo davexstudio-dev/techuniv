@@ -20,11 +20,22 @@ Basé sur shadcn/ui (preset `b2p8xMPaa` : Base UI, style Lyra, mauve, primaire �
 - Les composants shadcn sont installés avec `pnpm dlx shadcn@latest add <nom>` et atterrissent dans `atoms`. On ne modifie un atome que pour une raison de design commune à tout le site.
 - Registres : `@efferd` pour les blocs (à déplacer dans `organisms` après installation, imports corrigés) et `@coss` seulement pour ce que shadcn ne fournit pas.
 
+## Socle mobile
+
+- `atoms/` est la couche `ui` générée par shadcn. Les nouveaux composants importent `cn` depuis `@/lib/utils`.
+- **Cibles tactiles par défaut** : sous 768 px, `Button`, `Input`, `Textarea`, `SelectTrigger`, `SelectItem` et `CheckboxField` font au moins 44 px, avec un texte de 16 px (pas de zoom iOS). Rien à passer en prop, et le rendu bureau ne change pas.
+- **Focus clavier** : `focus-visible:ring-2 focus-visible:ring-ring`, sans transparence (contraste d'au moins 3:1).
+- **Statuts** : jetons `status-success|warning|info|danger` et leur `-bg`, contrôlés par `pnpm check:contrast`, utilisés par `StatusBadge` (icône et libellé).
+- **Listes** : `ResponsiveList` (cartes sous 768 px, tableau au-dessus, actions toujours visibles). Les cellules sont rendues deux fois : ne pas y mettre d'`id`.
+- **Formulaires publics** : `HoneypotField` (nom `contact_fax_confirm`).
+- **Texte long** : classe `texte-lecture` (17 px, interligne 1,6, environ 65 caractères).
+- **Accessibilité testée** : `axeViolations` (`tests/axe.ts`). Sous jsdom, axe ne vérifie ni le contraste ni la mise en page : ils sont contrôlés par `check:contrast` et sur les captures.
+
 ## État actuel
 
 - **Page de démonstration** : `/design-system` (non indexée, en local et sur les previews Vercel seulement) présente chaque atome et ses variantes, avec une bascule de thème d'aperçu.
 - **Bouton** : `disabled`, `loading` (avec `loadingText`) et `error` ; le message d'erreur se place à côté du bouton.
-- **Molécules** : `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
+- **Molécules** : `ResponsiveList`, `StatusBadge`, `CheckboxField`, `HoneypotField`, `Showcase` (composant composé via Context), `ApiStatus` (TanStack Query + client oRPC), `BlurText` (registre `@react-bits`, Motion).
 - **Organismes** : `design-system-content`, `admin-sidebar`, `admin-header`. **Gabarits** : `design-system-template`, `admin-template`.
 - **Administration** : bloc `@efferd/app-shell-3` installé depuis le registre, puis rangé par niveaux (atomes `sidebar`, `sheet`, `tooltip`, `dropdown-menu`, `breadcrumb`, `collapsible`, `kbd`, `card`), traduit et nettoyé du contenu de démonstration (logo, utilisateur et liens d'Efferd retirés). La navigation vit dans `src/config/admin-nav.tsx`.
 - **Pages publiques** : l'accueil et l'administration n'utilisent que les atomes et les jetons sémantiques. Le test `tests/unit/design-tokens.test.ts` échoue si une couleur en dur (palette Tailwind ou hexadécimal) apparaît dans `src/app` ou dans les molécules, organismes et gabarits.

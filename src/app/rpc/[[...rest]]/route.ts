@@ -3,6 +3,7 @@ import { RPCHandler } from "@orpc/server/fetch"
 import { ResponseHeadersPlugin } from "@orpc/server/plugins"
 
 import { clientKeyFrom, RATE_POLICIES } from "@/server/context"
+import { getMemory } from "@/server/memory"
 import { createRateLimiter } from "@/server/rate-limit"
 import { router } from "@/server/router"
 import { sessionConfigFromEnv } from "@/server/session"
@@ -18,7 +19,9 @@ const handler = new RPCHandler(router, {
 
 const rateLimiters = {
   defaut: createRateLimiter(RATE_POLICIES.defaut),
+  soumission: createRateLimiter(RATE_POLICIES.soumission),
   connexion: createRateLimiter(RATE_POLICIES.connexion),
+  "mail-destinataire": createRateLimiter(RATE_POLICIES["mail-destinataire"]),
 }
 
 async function handle(request: Request) {
@@ -30,6 +33,7 @@ async function handle(request: Request) {
       config: sessionConfigFromEnv(),
       now: Date.now,
       reqHeaders: request.headers,
+      ...getMemory(),
     },
   })
   return response ?? new Response("Not found", { status: 404 })

@@ -3,9 +3,11 @@ import { call } from "@orpc/server"
 import { describe, expect, it } from "vitest"
 
 import { type Context, RATE_POLICIES } from "@/server/context"
+import { createMemoryMailer } from "@/server/mail"
 import { createMemoryRateLimiter } from "@/server/rate-limit"
 import { router } from "@/server/router"
 import { SESSION_COOKIE } from "@/server/session"
+import { createMemoryStorage } from "@/server/storage/memory"
 
 const PASSWORD = "un-mot-de-passe-de-test"
 const SECRET = "s".repeat(32)
@@ -21,7 +23,14 @@ function context(overrides: Partial<Context> & { max?: number } = {}) {
     )
   const ctx: Context = {
     clientKey: "test",
-    rateLimiters: { defaut: limiter("defaut"), connexion: limiter("connexion") },
+    rateLimiters: {
+      defaut: limiter("defaut"),
+      soumission: limiter("soumission"),
+      connexion: limiter("connexion"),
+      "mail-destinataire": limiter("mail-destinataire"),
+    },
+    storage: createMemoryStorage(now),
+    mailer: createMemoryMailer(),
     config: {
       adminEmail: EMAIL,
       adminPassword: PASSWORD,
@@ -160,5 +169,19 @@ describe("Administration : session", () => {
     const { ctx } = context()
     await call(router.admin.logout, undefined, { context: ctx })
     expect(cookieOf(ctx)).toMatch(new RegExp(`^${SESSION_COOKIE}=;.*Max-Age=0`, "i"))
+  })
+})
+
+describe("Validation", () => {
+  it("un échec de schéma est un BAD_REQUEST avec les champs fautifs", async () => {
+    await expect(login(context().ctx, "", "")).rejects.toMatchObject({
+      code: "BAD_REQUEST",
+      data: {
+        issues: expect.arrayContaining([
+          expect.objectContaining({ path: ["email"] }),
+          expect.objectContaining({ path: ["password"] }),
+        ]),
+      },
+    })
   })
 })

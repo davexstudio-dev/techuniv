@@ -1,10 +1,14 @@
+import type { Mailer } from "./mail"
 import type { RateLimiter } from "./rate-limit"
 import type { SessionConfig } from "./session"
+import type { StoragePort } from "./storage/types"
 
 /** Politiques de limitation : leur nom préfixe la clé du compteur. */
 export const RATE_POLICIES = {
   defaut: { max: 30, windowSeconds: 60 },
+  soumission: { max: 5, windowSeconds: 10 * 60 },
   connexion: { max: 5, windowSeconds: 15 * 60 },
+  "mail-destinataire": { max: 3, windowSeconds: 24 * 60 * 60 },
 } as const
 
 export type RatePolicy = keyof typeof RATE_POLICIES
@@ -14,6 +18,8 @@ export type Context = {
   clientKey: string
   rateLimiters: Record<RatePolicy, RateLimiter>
   config: SessionConfig
+  storage: StoragePort
+  mailer: Mailer
   /** Horloge injectable (expiration de session). */
   now: () => number
   /** En-têtes de la requête (lecture du cookie). */

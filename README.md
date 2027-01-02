@@ -50,8 +50,8 @@ La CI exécute : qualité (lint, types, contrastes), tests unitaires, tests d'in
 | API oRPC : contrat de santé, limitation de débit | Réalisé |
 | Design system et page `/design-system` | Réalisé |
 | Gabarit d'administration (`/admin`, sections à venir) | Réalisé (maquette) |
-| Contexte serveur étendu, ports de stockage et de mail en mémoire | À développer |
-| Socle mobile du design system (liste responsive, cibles tactiles) | À développer |
+| Contexte serveur étendu, ports de stockage et de mail en mémoire | Réalisé (#4) |
+| Socle mobile : liste responsive, cibles de 44 px, statuts | Réalisé (#14) |
 | Connexion à l'administration | Réalisé |
 | Blog public avec commentaires modérés | À développer |
 | Mot du freelancer et R&D | À développer |
